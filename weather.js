@@ -5,7 +5,8 @@ import {
   printHelp,
   printSuccess,
 } from './services/log.services.js';
-import { saveKeyValue } from './services/storage.service.js';
+import { saveKeyValue, TOKEN_DICTIONARY } from './services/storage.service.js';
+import { getWeather } from './services/api.services.js';
 
 const saveToken = async (token) => {
   if (!token.length) {
@@ -13,7 +14,7 @@ const saveToken = async (token) => {
     return;
   }
   try {
-    await saveKeyValue('token', token);
+    await saveKeyValue(TOKEN_DICTIONARY.token, token);
     printSuccess('Токен сохранён');
   } catch (e) {
     printError(e.message);
@@ -31,6 +32,7 @@ const initCLI = () => {
   if (args.t) {
     return saveToken(args.t);
   }
+  getWeather('kazan');
 };
 
 initCLI();
